@@ -276,7 +276,7 @@ function report(){const l=last();$("#rbody").innerHTML=`<h3>Отчёт для а
 $("#pr").onclick=()=>{try{print()}catch(e){}};
 ui();hl();pfill();show(location.hash.slice(1)||"home");
 // ===== Supabase: вход, облако, план питания =====
-const SB_URL="https://ivnajmjcxmsrghwenxsn.supabase.co/rest/v1/",SB_KEY="sb_publishable_iKrjPqk1EBvf_4u3T0UPYQ_b--0a7ol";
+const SB_URL="https://ivnajmjcxmsrghwenxsn.supabase.co",SB_KEY="sb_publishable_iKrjPqk1EBvf_4u3T0UPYQ_b--0a7ol";
 const sb=(window.supabase&&SB_URL.startsWith("http"))?supabase.createClient(SB_URL,SB_KEY):null;
 let U=null,saveT=null,busyP=false;
 const esc=s=>String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -337,4 +337,3 @@ $("#madp").onclick=()=>genPlan("подстроить план под текущ�
 (async()=>{if(!sb){authShow(true);msg("Сначала впишите SUPABASE_URL и ключ в index.html (см. инструкцию).");return}
  const{data}=await sb.auth.getSession();if(data.session)boot(data.session.user);else authShow(true)})();
 </script></body></html>
-
